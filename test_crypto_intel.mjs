@@ -24,6 +24,7 @@ async function runTests() {
   assert.equal(hJson.service, "x402-crypto-intel");
   assert.equal(hJson.network, BASE_NETWORK);
   assert.equal(hJson.payTo, PAY_TO);
+  assert.equal(BASE_USDC, "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913");
 
   const rLlms = await handleRequest(new Request("https://intel.example/llms.txt"));
   assert.equal(rLlms.status, 200);
