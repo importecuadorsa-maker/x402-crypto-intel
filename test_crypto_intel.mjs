@@ -120,7 +120,7 @@ async function runTests() {
         { status: 200 }
       );
     }
-    if (u === "https://api.defillama.com/protocol/morpho") {
+    if (u === "https://api.llama.fi/protocol/morpho") {
       return new Response(
         JSON.stringify({
           name: "Morpho",
