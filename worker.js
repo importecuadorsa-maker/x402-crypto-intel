@@ -16,10 +16,10 @@
  */
 
 export const PAY_TO = "0x2433dAA9832b62AA506C3691EE40141b549a2f96";
-export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b549a2f96";
+export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const BASE_NETWORK = "eip155:8453";
 export const DEFAULT_FACILITATOR = "https://facilitator.payai.network";
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 const SERVER_DESCRIPTION = "Multi-source Base & DeFi DEX liquidity depth, rug-risk & TVL oracle (Remote MCP + x402).";
 
 const FETCH_TIMEOUT_MS = 8_000;
