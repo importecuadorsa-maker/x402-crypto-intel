@@ -19,7 +19,7 @@ export const PAY_TO = "0x2433dAA9832b62AA506C3691EE40141b549a2f96";
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const BASE_NETWORK = "eip155:8453";
 export const DEFAULT_FACILITATOR = "https://facilitator.payai.network";
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 const SERVER_DESCRIPTION = "Multi-source Base & DeFi DEX liquidity depth, rug-risk & TVL oracle (Remote MCP + x402).";
 
 const FETCH_TIMEOUT_MS = 8_000;
@@ -582,7 +582,7 @@ async function runDefiHealth(rawProtocol, fetchFn) {
   const pc = validateProtocolSlug(rawProtocol);
   if (!pc.ok) throw new Error(`INVALID_ARG:${pc.reason}`);
 
-  const url = `https://api.defillama.com/protocol/${encodeURIComponent(pc.slug)}`;
+  const url = `https://api.llama.fi/protocol/${encodeURIComponent(pc.slug)}`;
   const res = await fetchJsonSafe(url, fetchFn, MAX_JSON_BYTES);
   if (!res.ok || !res.json) {
     throw new Error(res.status === 404 ? `NOT_FOUND:Protocol '${pc.slug}' not found` : res.error || "UPSTREAM_DEFILLAMA_ERROR");
