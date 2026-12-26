@@ -125,17 +125,16 @@ export const BAZAAR_META = {
 
 const MCP_TOOLS = [
   {
-    name: "check_token_spot",
-    description:
-      "FREE: Look up real-time spot USD price, 24h change, top DEX pool, and total DEX liquidity for a Base/EVM token address or Base ticker alias (USDC, WETH, AERO, CBETH, CBBTC, VIRTUAL, DEGEN, BRETT).",
+    name: "screen_base_pairs",
+    description: `PAID ($${BAZAAR_META.basePairs.priceUsd} Base USDC via x402 v2): ${BAZAAR_META.basePairs.description}`,
     annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        token: { type: "string", description: "Token contract address or Base ticker alias" },
-        chain: { type: "string", description: "Optional chain filter (default base)" },
+        min_liq: { type: "string", description: "Minimum pool reserve liquidity USD (default 50000)" },
+        limit: { type: "string", description: "Max pools to return (1-20, default 10)" },
       },
-      required: ["token"],
+      required: [],
     },
   },
   {
@@ -165,16 +164,17 @@ const MCP_TOOLS = [
     },
   },
   {
-    name: "screen_base_pairs",
-    description: `PAID ($${BAZAAR_META.basePairs.priceUsd} Base USDC via x402 v2): ${BAZAAR_META.basePairs.description}`,
+    name: "check_token_spot",
+    description:
+      "FREE: Look up real-time spot USD price, 24h change, top DEX pool, and total DEX liquidity for a Base/EVM token address or Base ticker alias (USDC, WETH, AERO, CBETH, CBBTC, VIRTUAL, DEGEN, BRETT).",
     annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        min_liq: { type: "string", description: "Minimum pool reserve liquidity USD (default 50000)" },
-        limit: { type: "string", description: "Max pools to return (1-20, default 10)" },
+        token: { type: "string", description: "Token contract address or Base ticker alias" },
+        chain: { type: "string", description: "Optional chain filter (default base)" },
       },
-      required: [],
+      required: ["token"],
     },
   },
 ];
@@ -897,11 +897,6 @@ async function handleMcpPost(request, facilitatorUrl, fetchFn) {
       return jsonResponse({ jsonrpc: "2.0", id, error: { code: -32601, message: `Unknown tool: ${toolName}` } }, 404);
     }
 
-    const argCheck = validatePaidRouteArgs(toolCfg.key, args);
-    if (!argCheck.ok) {
-      return jsonResponse({ jsonrpc: "2.0", id, error: { code: -32602, message: argCheck.reason } }, 400);
-    }
-
     const paymentInput =
       (params._meta && params._meta["x402/payment"]) ||
       request.headers.get("PAYMENT-SIGNATURE") ||
@@ -912,6 +907,11 @@ async function handleMcpPost(request, facilitatorUrl, fetchFn) {
     const resourceUrl = `${new URL(request.url).origin}/mcp#${toolName}`;
     if (!paymentInput) {
       return mcpPaymentRequiredResponse(id, resourceUrl, toolCfg.meta, params);
+    }
+
+    const argCheck = validatePaidRouteArgs(toolCfg.key, args);
+    if (!argCheck.ok) {
+      return jsonResponse({ jsonrpc: "2.0", id, error: { code: -32602, message: argCheck.reason } }, 400);
     }
 
     const settlement = await verifyAndSettle(paymentInput, resourceUrl, toolCfg.meta, facilitatorUrl, fetchFn);
