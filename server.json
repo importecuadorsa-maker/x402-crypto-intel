@@ -8,7 +8,7 @@
     "url": "https://github.com/importecuadorsa-maker/x402-crypto-intel",
     "source": "github"
   },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "remotes": [
     {
       "type": "streamable-http",
